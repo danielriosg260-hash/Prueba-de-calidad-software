@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>ALQUIPC | Facturación</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+  <!-- ===========================
+       SECCIÓN: FACTURACIÓN
+  ============================ -->
+
+  <div class="page" id="form-section">
+
+    <div class="card">
+
+      <div class="top-bar">
+
+        <div class="brand">
+          ALQUIPC
+        </div>
+
+      </div>
+
+      <h1>
+        Facturación de alquiler
+      </h1>
+
+      <p class="subtitle">
+        Sistema de facturación de equipos de cómputo.
+      </p>
+
+      <div
+        class="alert"
+        id="error-box"
+        style="display:none;"
+      ></div>
+
+      <div class="info-box">
+
+        <strong>Tarifa:</strong>
+
+        $35.000 por equipo / día
+
+        <br>
+
+        <small>
+          Mínimo 2 equipos por alquiler.
+        </small>
+
+      </div>
+
+      <form
+        id="quote-form"
+        novalidate
+      >
+
+        <div class="form-grid">
+
+          <label>
+
+            Nombre del cliente
+
+            <input
+              type="text"
+              name="nombre"
+              id="nombre"
+              placeholder="Ej. Juan Pérez"
+              required
+            >
+
+          </label>
+
+          <label>
+
+            Teléfono
+
+            <input
+              type="text"
+              name="telefono"
+              id="telefono"
+              inputmode="numeric"
+              maxlength="10"
+              placeholder="Ej. 3001234567"
+              required
+            >
+
+          </label>
+
+          <label>
+
+            Correo electrónico
+
+            <input
+              type="email"
+              name="correo"
+              id="correo"
+              placeholder="cliente@gmail.com"
+              required
+            >
+
+          </label>
+
+          <label>
+
+            Cantidad de equipos
+
+            <input
+              type="number"
+              name="equipos"
+              id="equipos"
+              min="2"
+              step="1"
+              value="2"
+              required
+            >
+
+          </label>
+
+          <label>
+
+            Días iniciales de alquiler
+
+            <input
+              type="number"
+              name="dias"
+              id="dias"
+              min="1"
+              step="1"
+              value="1"
+              required
+            >
+
+          </label>
+
+          <label>
+
+            Días adicionales
+
+            <input
+              type="number"
+              name="adicionales"
+              id="adicionales"
+              min="0"
+              step="1"
+              value="0"
+              required
+            >
+
+          </label>
+
+        </div>
+
+        <label class="full-width">
+
+          Tipo de alquiler
+
+          <select
+            name="tipo"
+            id="tipo"
+            required
+          >
+
+            <option
+              value=""
+              disabled
+              selected
+            >
+              Seleccione una opción
+            </option>
+
+            <option value="ciudad">
+              Dentro de la ciudad — Sin ajuste
+            </option>
+
+            <option value="fuera">
+              Fuera de la ciudad — Incremento 5%
+            </option>
+
+            <option value="establecimiento">
+              Dentro del establecimiento — Descuento 5%
+            </option>
+
+          </select>
+
+        </label>
+
+        <div class="rules-box">
+
+          <h3>
+            Reglas de facturación
+          </h3>
+
+          <ul>
+
+            <li>
+              Cada equipo cuesta $35.000 por día.
+            </li>
+
+            <li>
+              Se deben alquilar mínimo 2 equipos.
+            </li>
+
+            <li>
+              Fuera de la ciudad: incremento del 5%.
+            </li>
+
+            <li>
+              Dentro del establecimiento: descuento del 5%.
+            </li>
+
+            <li>
+              Los días adicionales tienen 2% de descuento por día,
+              máximo 10%.
+            </li>
+
+          </ul>
+
+        </div>
+
+        <button type="submit">
+          Generar factura
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- ===========================
+       SECCIÓN: FACTURA
+  ============================ -->
+
+  <div
+    class="page"
+    id="invoice-section"
+    style="display:none;"
+  >
+
+    <div class="card invoice-card">
+
+      <div class="top-bar">
+
+        <div class="brand">
+          ALQUIPC
+        </div>
+
+      </div>
+
+      <h1>
+        Factura de alquiler
+      </h1>
+
+      <p class="subtitle">
+        Resumen del servicio solicitado.
+      </p>
+
+      <div class="invoice-header">
+
+        <div>
+
+          <span>
+            ID DEL CLIENTE
+          </span>
+
+          <strong id="inv-id">
+          </strong>
+
+        </div>
+
+      </div>
+
+      <div class="invoice-grid" id="inv-details"></div>
+
+      <div class="summary-box" id="inv-summary"></div>
+
+      <div class="actions">
+
+        <a
+          class="button email-button"
+          id="email-button"
+          href="#"
+        >
+          Enviar factura al correo
+        </a>
+
+        <a
+          class="button secondary"
+          id="new-invoice-button"
+          href="#"
+        >
+          Nueva factura
+        </a>
+
+      </div>
+
+      <p class="no-print">
+
+        Esta factura se envía electrónicamente.
+        ALQUIPC no genera recibos impresos.
+
+      </p>
+
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+
+</body>
+
+</html>
