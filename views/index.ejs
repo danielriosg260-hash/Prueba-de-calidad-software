@@ -1,74 +1,277 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ALQUIPC | Solicitud de alquiler</title>
-    <link rel="stylesheet" href="/styles.css" />
-  </head>
-  <body>
-    <div class="page">
-      <div class="card">
-        <div class="brand">ALQUIPC</div>
-        <h1>Solicitud de alquiler de equipos</h1>
-        <p class="subtitle">Cotización rápida y segura para tu empresa.</p>
 
-        <% if (errors && errors.length > 0) { %>
-          <div class="alert">
-            <ul>
-              <% errors.forEach((error) => { %>
-                <li><%= error %></li>
-              <% }) %>
-            </ul>
-          </div>
-        <% } %>
+<head>
 
-        <form action="/cotizar" method="POST">
-          <div class="form-grid">
-            <label>
-              Nombre del cliente
-              <input type="text" name="nombre" value="<%= form.nombre || '' %>" required />
-            </label>
+  <meta charset="UTF-8">
 
-            <label>
-              Teléfono
-              <input type="text" name="telefono" inputmode="numeric" value="<%= form.telefono || '' %>" required />
-            </label>
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
-            <label>
-              Correo electrónico
-              <input type="email" name="correo" value="<%= form.correo || '' %>" required />
-            </label>
+  <title>ALQUIPC | Facturación</title>
 
-            <label>
-              Cantidad de equipos
-              <input type="number" name="equipos" min="2" value="<%= form.equipos || 2 %>" required />
-            </label>
+  <link rel="stylesheet" href="/styles.css">
 
-            <label>
-              Días de alquiler
-              <input type="number" name="dias" min="1" value="<%= form.dias || 1 %>" required />
-            </label>
+</head>
 
-            <label>
-              Días adicionales
-              <input type="number" name="adicionales" min="0" value="<%= form.adicionales || 0 %>" required />
-            </label>
+<body>
 
-            <label>
-              Tipo de servicio
-              <select name="tipo" required>
-                <option value="" disabled <%= !form.tipo ? 'selected' : '' %>>Seleccione una opción</option>
-                <option value="ciudad" <%= form.tipo === 'ciudad' ? 'selected' : '' %>>Dentro de la ciudad</option>
-                <option value="fuera" <%= form.tipo === 'fuera' ? 'selected' : '' %>>Fuera de la ciudad</option>
-                <option value="establecimiento" <%= form.tipo === 'establecimiento' ? 'selected' : '' %>>Dentro del establecimiento</option>
-              </select>
-            </label>
-          </div>
+  <div class="page">
 
-          <button type="submit">Generar factura</button>
-        </form>
+    <div class="card">
+
+      <div class="top-bar">
+
+        <div class="brand">
+          ALQUIPC
+        </div>
+
+        <a href="/logout" class="logout">
+          Cerrar sesión
+        </a>
+
       </div>
+
+      <h1>
+        Facturación de alquiler
+      </h1>
+
+      <p class="subtitle">
+        Sistema de facturación de equipos de cómputo.
+      </p>
+
+      <div class="user-info">
+
+        Usuario conectado:
+        <strong>
+          <%= usuario %>
+        </strong>
+
+      </div>
+
+      <% if (errors && errors.length > 0) { %>
+
+        <div class="alert">
+
+          <strong>
+            Se encontraron los siguientes errores:
+          </strong>
+
+          <ul>
+
+            <% errors.forEach((error) => { %>
+
+              <li>
+                <%= error %>
+              </li>
+
+            <% }) %>
+
+          </ul>
+
+        </div>
+
+      <% } %>
+
+      <div class="info-box">
+
+        <strong>Tarifa:</strong>
+
+        $35.000 por equipo / día
+
+        <br>
+
+        <small>
+          Mínimo 2 equipos por alquiler.
+        </small>
+
+      </div>
+
+      <form
+        action="/cotizar"
+        method="POST"
+      >
+
+        <div class="form-grid">
+
+          <label>
+
+            Nombre del cliente
+
+            <input
+              type="text"
+              name="nombre"
+              value="<%= form.nombre || '' %>"
+              placeholder="Ej. Juan Pérez"
+              required
+            >
+
+          </label>
+
+          <label>
+
+            Teléfono
+
+            <input
+              type="text"
+              name="telefono"
+              inputmode="numeric"
+              maxlength="10"
+              value="<%= form.telefono || '' %>"
+              placeholder="Ej. 3001234567"
+              required
+            >
+
+          </label>
+
+          <label>
+
+            Correo electrónico
+
+            <input
+              type="email"
+              name="correo"
+              value="<%= form.correo || '' %>"
+              placeholder="cliente@gmail.com"
+              required
+            >
+
+          </label>
+
+          <label>
+
+            Cantidad de equipos
+
+            <input
+              type="number"
+              name="equipos"
+              min="2"
+              step="1"
+              value="<%= form.equipos || 2 %>"
+              required
+            >
+
+          </label>
+
+          <label>
+
+            Días iniciales de alquiler
+
+            <input
+              type="number"
+              name="dias"
+              min="1"
+              step="1"
+              value="<%= form.dias || 1 %>"
+              required
+            >
+
+          </label>
+
+          <label>
+
+            Días adicionales
+
+            <input
+              type="number"
+              name="adicionales"
+              min="0"
+              step="1"
+              value="<%= form.adicionales || 0 %>"
+              required
+            >
+
+          </label>
+
+        </div>
+
+        <label class="full-width">
+
+          Tipo de alquiler
+
+          <select
+            name="tipo"
+            required
+          >
+
+            <option
+              value=""
+              disabled
+              <%= !form.tipo ? 'selected' : '' %>
+            >
+              Seleccione una opción
+            </option>
+
+            <option
+              value="ciudad"
+              <%= form.tipo === 'ciudad' ? 'selected' : '' %>
+            >
+              Dentro de la ciudad — Sin ajuste
+            </option>
+
+            <option
+              value="fuera"
+              <%= form.tipo === 'fuera' ? 'selected' : '' %>
+            >
+              Fuera de la ciudad — Incremento 5%
+            </option>
+
+            <option
+              value="establecimiento"
+              <%= form.tipo === 'establecimiento' ? 'selected' : '' %>
+            >
+              Dentro del establecimiento — Descuento 5%
+            </option>
+
+          </select>
+
+        </label>
+
+        <div class="rules-box">
+
+          <h3>
+            Reglas de facturación
+          </h3>
+
+          <ul>
+
+            <li>
+              Cada equipo cuesta $35.000 por día.
+            </li>
+
+            <li>
+              Se deben alquilar mínimo 2 equipos.
+            </li>
+
+            <li>
+              Fuera de la ciudad: incremento del 5%.
+            </li>
+
+            <li>
+              Dentro del establecimiento: descuento del 5%.
+            </li>
+
+            <li>
+              Los días adicionales tienen 2% de descuento por día,
+              máximo 10%.
+            </li>
+
+          </ul>
+
+        </div>
+
+        <button type="submit">
+          Generar factura
+        </button>
+
+      </form>
+
     </div>
-  </body>
+
+  </div>
+
+</body>
+
 </html>

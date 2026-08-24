@@ -1,15 +1,19 @@
 {
   "name": "alquipc",
   "version": "1.0.0",
-  "description": "Aplicación web para cotización de alquileres ALQUIPC",
+  "description": "Aplicación web para facturación de alquileres ALQUIPC",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
     "dev": "node app.js"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.0",
+    "dotenv": "^17.0.0",
     "ejs": "^3.1.10",
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "express-session": "^1.18.2",
+    "nodemailer": "^7.0.0"
   },
   "devDependencies": {},
   "keywords": [],

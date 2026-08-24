@@ -1,38 +1,308 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ALQUIPC | Factura</title>
-    <link rel="stylesheet" href="/styles.css" />
-  </head>
-  <body>
-    <div class="page">
-      <div class="card invoice-card">
-        <div class="brand">ALQUIPC</div>
-        <h1>Factura de alquiler</h1>
-        <p class="subtitle">Resumen del servicio solicitado.</p>
 
-        <div class="invoice-grid">
-          <div class="detail-row"><span>ID cliente</span><strong><%= invoice.idCliente %></strong></div>
-          <div class="detail-row"><span>Nombre</span><strong><%= invoice.nombre %></strong></div>
-          <div class="detail-row"><span>Teléfono</span><strong><%= invoice.telefono %></strong></div>
-          <div class="detail-row"><span>Correo</span><strong><%= invoice.correo %></strong></div>
-          <div class="detail-row"><span>Tipo de servicio</span><strong><%= invoice.tipoServicio %></strong></div>
-          <div class="detail-row"><span>Cantidad de equipos</span><strong><%= invoice.equipos %></strong></div>
-          <div class="detail-row"><span>Días de alquiler</span><strong><%= invoice.dias %></strong></div>
-          <div class="detail-row"><span>Días adicionales</span><strong><%= invoice.diasAdicionales %></strong></div>
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>ALQUIPC | Factura</title>
+
+  <link rel="stylesheet" href="/styles.css">
+
+</head>
+
+<body>
+
+  <div class="page">
+
+    <div class="card invoice-card">
+
+      <div class="top-bar">
+
+        <div class="brand">
+          ALQUIPC
         </div>
 
-        <div class="summary-box">
-          <div class="summary-row"><span>Valor base</span><strong><%= invoice.base %></strong></div>
-          <div class="summary-row"><span><%= invoice.serviceLabel %></span><strong><%= invoice.serviceValue %></strong></div>
-          <div class="summary-row"><span><%= invoice.additionalLabel %></span><strong><%= invoice.additionalValue %></strong></div>
-          <div class="summary-row total"><span>Valor total a pagar</span><strong><%= invoice.total %></strong></div>
-        </div>
+        <a href="/logout" class="logout">
+          Cerrar sesión
+        </a>
 
-        <a class="button secondary" href="/">Nueva cotización</a>
       </div>
+
+      <h1>
+        Factura de alquiler
+      </h1>
+
+      <p class="subtitle">
+        Resumen del servicio solicitado.
+      </p>
+
+      <% if (mensaje) { %>
+
+        <div class="success">
+
+          <%= mensaje %>
+
+        </div>
+
+      <% } %>
+
+      <% if (errorCorreo) { %>
+
+        <div class="alert">
+
+          <%= errorCorreo %>
+
+        </div>
+
+      <% } %>
+
+      <div class="invoice-header">
+
+        <div>
+
+          <span>
+            ID DEL CLIENTE
+          </span>
+
+          <strong>
+            <%= invoice.idCliente %>
+          </strong>
+
+        </div>
+
+      </div>
+
+      <div class="invoice-grid">
+
+        <div class="detail-row">
+
+          <span>
+            Nombre del cliente
+          </span>
+
+          <strong>
+            <%= invoice.nombre %>
+          </strong>
+
+        </div>
+
+        <div class="detail-row">
+
+          <span>
+            Teléfono
+          </span>
+
+          <strong>
+            <%= invoice.telefono %>
+          </strong>
+
+        </div>
+
+        <div class="detail-row">
+
+          <span>
+            Correo electrónico
+          </span>
+
+          <strong>
+            <%= invoice.correo %>
+          </strong>
+
+        </div>
+
+        <div class="detail-row">
+
+          <span>
+            Tipo de alquiler
+          </span>
+
+          <strong>
+            <%= invoice.tipoServicio %>
+          </strong>
+
+        </div>
+
+        <div class="detail-row">
+
+          <span>
+            Cantidad de equipos
+          </span>
+
+          <strong>
+            <%= invoice.equipos %>
+          </strong>
+
+        </div>
+
+        <div class="detail-row">
+
+          <span>
+            Días iniciales
+          </span>
+
+          <strong>
+            <%= invoice.dias %>
+          </strong>
+
+        </div>
+
+        <div class="detail-row">
+
+          <span>
+            Días adicionales
+          </span>
+
+          <strong>
+            <%= invoice.diasAdicionales %>
+          </strong>
+
+        </div>
+
+        <div class="detail-row">
+
+          <span>
+            Precio por equipo/día
+          </span>
+
+          <strong>
+            <%= invoice.precioPorDia %>
+          </strong>
+
+        </div>
+
+      </div>
+
+      <div class="summary-box">
+
+        <div class="summary-row">
+
+          <span>
+            Valor alquiler inicial
+          </span>
+
+          <strong>
+            <%= invoice.valorInicial %>
+          </strong>
+
+        </div>
+
+        <div class="summary-row">
+
+          <span>
+            Valor días adicionales
+          </span>
+
+          <strong>
+            <%= invoice.valorAdicionales %>
+          </strong>
+
+        </div>
+
+        <div class="summary-row discount">
+
+          <span>
+            Descuento días adicionales
+            (<%= invoice.porcentajeDescuentoAdicional %>%)
+          </span>
+
+          <strong>
+            - <%= invoice.descuentoAdicional %>
+          </strong>
+
+        </div>
+
+        <div class="summary-row">
+
+          <span>
+            Días adicionales después del descuento
+          </span>
+
+          <strong>
+            <%= invoice.totalAdicionales %>
+          </strong>
+
+        </div>
+
+        <div class="summary-row">
+
+          <span>
+            Subtotal
+          </span>
+
+          <strong>
+            <%= invoice.subtotal %>
+          </strong>
+
+        </div>
+
+        <div class="summary-row adjustment">
+
+          <span>
+            <%= invoice.serviceLabel %>
+          </span>
+
+          <strong>
+            <%= invoice.serviceValue %>
+          </strong>
+
+        </div>
+
+        <div class="summary-row total">
+
+          <span>
+            TOTAL A PAGAR
+          </span>
+
+          <strong>
+            <%= invoice.total %>
+          </strong>
+
+        </div>
+
+      </div>
+
+      <div class="actions">
+
+        <form
+          action="/enviar-factura"
+          method="POST"
+        >
+
+          <button
+            type="submit"
+            class="email-button"
+          >
+            Enviar factura al correo
+          </button>
+
+        </form>
+
+        <a
+          class="button secondary"
+          href="/"
+        >
+          Nueva factura
+        </a>
+
+      </div>
+
+      <p class="no-print">
+
+        Esta factura se envía electrónicamente.
+        ALQUIPC no genera recibos impresos.
+
+      </p>
+
     </div>
-  </body>
+
+  </div>
+
+</body>
+
 </html>

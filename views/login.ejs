@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ALQUIPC | Iniciar sesión</title>
+
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+  <div class="page">
+
+    <div class="card login-card">
+
+      <div class="brand">
+        ALQUIPC
+      </div>
+
+      <h1>Iniciar sesión</h1>
+
+      <p class="subtitle">
+        Sistema de facturación de alquiler de equipos.
+      </p>
+
+      <% if (error) { %>
+
+        <div class="alert">
+          <%= error %>
+        </div>
+
+      <% } %>
+
+      <form action="/login" method="POST">
+
+        <label>
+          Usuario
+
+          <input
+            type="text"
+            name="usuario"
+            placeholder="Ingrese su usuario"
+            required
+            autocomplete="username"
+          >
+
+        </label>
+
+        <label>
+          Contraseña
+
+          <input
+            type="password"
+            name="password"
+            placeholder="Ingrese su contraseña"
+            required
+            autocomplete="current-password"
+          >
+
+        </label>
+
+        <button type="submit">
+          Ingresar al sistema
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>
