@@ -2,10 +2,10 @@
   "name": "alquipc",
   "version": "1.0.0",
   "description": "Aplicación web para facturación de alquileres ALQUIPC",
-  "main": "app.js",
+  "main": "index.js",
   "scripts": {
-    "start": "node app.js",
-    "dev": "node app.js"
+    "start": "node index.js",
+    "dev": "node index.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.0",
@@ -15,7 +15,9 @@
     "express-session": "^1.18.2",
     "nodemailer": "^7.0.0"
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
